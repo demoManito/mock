@@ -34,7 +34,7 @@ jobs:
           echo "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
 
           # 上传二进制到服务器
-          scp -i ~/.ssh/id_rsa -o IdentitiesOnly=yes -o StrictHostKeyChecking=no -P 12508 akashic jesse@2.tcp.cpolar.top:~/mydoc/
+          scp -i ~/.ssh/id_rsa -o IdentitiesOnly=yes -o AddKeysToAgent=no -o StrictHostKeyChecking=no -P 12508 akashic jesse@2.tcp.cpolar.top:~/mydoc/
           # 连接服务器并执行部署脚本
           ssh -i ~/.ssh/id_rsa -o IdentitiesOnly=yes -p 12508 jesse@2.tcp.cpolar.top 'bash -s' < deploy.sh
 
