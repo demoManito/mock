@@ -34,7 +34,7 @@ jobs:
           echo "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts # 添加服务器到 known_hosts
 
           # 上传二进制到服务器
-          scp -o StrictHostKeyChecking=no akashic jesse@10.23.5.3:~/mydoc/
+          scp -o StrictHostKeyChecking=no -P 12508 akashic jesse@8.148.64.76:~/mydoc/
           # 连接服务器并执行部署脚本
           ssh jesse@10.23.5.3 'bash -s' < deploy.sh
 
