@@ -14,5 +14,8 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Echo secrets
-        run: echo ${{ secrets.SSH_PRIVATE_KEY }} ${{ secrets.SSH_KNOWN_HOSTS }}
+        env:
+          UMENG_SERVER_HOST: ${{ secrets.SSH_PRIVATE_KEY }}
+          APNS2_SERVER_HOST: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: echo ${{ UMENG_SERVER_HOST }} ${{ APNS2_SERVER_HOST }}
 
