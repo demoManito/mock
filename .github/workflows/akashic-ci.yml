@@ -1,0 +1,40 @@
+name: Akashic CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2
+
+      - name: Set up Go
+        uses: actions/setup-go@v3
+        with:
+          go-version: '1.24'
+
+      - name: Build binary
+        run: |
+          go mod tidy
+          go build -o akashic
+
+      - name: Deploy to Server via SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          mkdir -p ~/.ssh
+          echo "$SSH_PRIVATE_KEY" > ~/.ssh/id_rsa
+          chmod 600 ~/.ssh/id_rsa
+          echo "$SSH_KNOWN_HOSTS" >> ~/.ssh/known_hosts
+
+          # 上传二进制到服务器
+          scp -i ~/.ssh/id_rsa -o IdentitiesOnly=yes -o AddKeysToAgent=no -o StrictHostKeyChecking=no -P 12508 akashic jesse@2.tcp.cpolar.top:~/mydoc/
+          # 连接服务器并执行部署脚本
+          ssh -v -i ~/.ssh/id_rsa -o IdentitiesOnly=yes -p 12508 jesse@2.tcp.cpolar.top 'bash -s' < deploy.sh
+
