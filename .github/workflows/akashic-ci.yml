@@ -17,5 +17,5 @@ jobs:
         env:
           UMENG_SERVER_HOST: ${{ secrets.SSH_PRIVATE_KEY }}
           APNS2_SERVER_HOST: ${{ secrets.SSH_KNOWN_HOSTS }}
-        run: echo ${{ UMENG_SERVER_HOST }} ${{ APNS2_SERVER_HOST }}
+        run: echo $UMENG_SERVER_HOST $APNS2_SERVER_HOST
 
